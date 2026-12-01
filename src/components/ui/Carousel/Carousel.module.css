@@ -11,7 +11,7 @@
 
 .track {
   display: flex;
-  gap: var(--sp-4);
+  gap: var(--carousel-gap, var(--sp-4));
   margin: 0;
   padding: var(--sp-2) var(--sp-1) var(--sp-8);
   list-style: none;
@@ -28,7 +28,7 @@
 }
 
 .slide {
-  flex: 0 0 min(19rem, 84%); /* deja asomar la siguiente card */
+  flex: 0 0 min(var(--carousel-slide-width, 19rem), 84%); /* deja asomar la siguiente card */
   scroll-snap-align: start;
   display: flex;
 }
@@ -121,11 +121,11 @@
 
 @media (min-width: 768px) {
   .track {
-    gap: var(--sp-6);
+    gap: var(--carousel-gap, var(--sp-6));
   }
 
   .slide {
-    flex-basis: 21.5rem;
+    flex-basis: var(--carousel-slide-width, 21.5rem);
   }
 
   .arrow {

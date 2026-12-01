@@ -66,6 +66,49 @@
   outline-offset: 3px;
 }
 
+.link.compact {
+  --card-radius: var(--radius-lg);
+}
+
+.compact .card {
+  min-height: 18rem;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.compact .readChip {
+  position: relative;
+  top: auto;
+  right: auto;
+  align-self: flex-end;
+  margin: var(--sp-2) var(--sp-2) auto 0;
+}
+
+.compact .body {
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+}
+
+.compact .tags {
+  gap: var(--sp-1);
+}
+
+.compact .tag {
+  max-width: 100%;
+  padding-inline: var(--sp-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.compact .title {
+  font-size: var(--fs-base);
+}
+
+.compact .cta {
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+}
+
 .card {
   position: relative;
   isolation: isolate;

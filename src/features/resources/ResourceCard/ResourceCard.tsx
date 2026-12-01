@@ -93,10 +93,12 @@ function phase(seed: number, channel: number, cycle: number): string {
 export function ResourceCard({
   resource,
   priority = false,
+  compact = false,
 }: {
   resource: ResourceCardData;
   /** Pásalo en las 2–3 primeras cards del grid para mejorar el LCP. */
   priority?: boolean;
+  compact?: boolean;
 }) {
   const href = `/recursos/${resource.slug}`;
   const categoryLabel = CATEGORY_LABELS[resource.category];
@@ -109,7 +111,7 @@ export function ResourceCard({
 
   return (
     <article
-      className={`${styles.card} ${pixelFont.variable}`}
+      className={`${styles.card} ${pixelFont.variable}${compact ? ` ${styles.compact}` : ""}`}
       style={
         {
           "--icon-download": CTA_ICON_MASK,
@@ -131,7 +133,11 @@ export function ResourceCard({
             src={resource.coverUrl}
             alt={`Vista previa de ${resource.title}`}
             fill
-            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+            sizes={
+              compact
+                ? "(max-width: 360px) 72vw, 15.5rem"
+                : "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+            }
             className={styles.cover}
             priority={priority}
           />

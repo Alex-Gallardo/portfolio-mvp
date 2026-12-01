@@ -2,9 +2,13 @@ import Link from "next/link";
 import { type PostListItem } from "../../types";
 import styles from "./PostCard.module.css";
 
-export function PostCard({ post }: { post: PostListItem }) {
+export function PostCard({ post, compact = false }: { post: PostListItem; compact?: boolean }) {
   return (
-    <Link href={`/blog/${post.slug}`} className={styles.link} data-track={`blog-card:${post.slug}`}>
+    <Link
+      href={`/blog/${post.slug}`}
+      className={compact ? `${styles.link} ${styles.compact}` : styles.link}
+      data-track={`blog-card:${post.slug}`}
+    >
       <article className={styles.card}>
         <div className={styles.media}>
           {post.coverUrl ? (

@@ -6,7 +6,13 @@ import { isWeb3Project } from "../../web3";
 import { techIconPath } from "./stack-icons";
 import styles from "./ProjectCard.module.css";
 
-export function ProjectCard({ project }: { project: ProjectListItem }) {
+export function ProjectCard({
+  project,
+  compact = false,
+}: {
+  project: ProjectListItem;
+  compact?: boolean;
+}) {
   // "Aplicación Web3 · Proyecto personal". Si no hay category en BD la
   // inferimos del stack, para que la tarjeta nunca se quede sin clasificación.
   const category = project.category ?? (isWeb3Project(project) ? "Aplicación Web3" : null);
@@ -15,7 +21,7 @@ export function ProjectCard({ project }: { project: ProjectListItem }) {
   const tags = project.stack.slice(0, 3);
 
   return (
-    <Card interactive className={styles.card}>
+    <Card interactive className={compact ? `${styles.card} ${styles.compact}` : styles.card}>
       <div className={styles.frame}>
         {project.coverUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
