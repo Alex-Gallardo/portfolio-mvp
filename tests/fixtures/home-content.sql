@@ -51,7 +51,10 @@ SELECT
   ])[n],
   'Una guía con ejemplos para aplicar estos principios a sitios web reales.',
   'Contenido de prueba del artículo.',
-  (ARRAY['/blog/hero/blog-hero-poster-v5.webp', NULL, '/design/imagegen/personaje-paisaje-1920x1080.png'])[n],
+  (ARRAY[
+    '/blog/hero/blog-hero-poster-v5.webp', '/hero/scroll/poster-mobile-day.webp',
+    '/design/imagegen/personaje-paisaje-1920x1080.png'
+  ])[n],
   ARRAY['desarrollo web', 'accesibilidad', 'rendimiento'],
   'PUBLISHED',
   DATE '2026-06-20' - n,
