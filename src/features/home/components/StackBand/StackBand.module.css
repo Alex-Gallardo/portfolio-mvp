@@ -1,6 +1,5 @@
 /* ============================================================
-   StackBand — cinta infinita de logos
-   Fondo transparente: deja ver la aurora detrás.
+   StackBand — cintas infinitas de logos
    ============================================================ */
 
 .band {
@@ -37,6 +36,10 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.14em;
+}
+
+.rows {
+  width: 100%;
 }
 
 /* ---- Ventana ------------------------------------------------
@@ -77,6 +80,10 @@
   animation-direction: reverse;
 }
 
+.viewport + .viewport .track {
+  animation-delay: calc(var(--band-duration) * -0.25);
+}
+
 /* Pausa al pasar el ratón o al tabular dentro */
 .viewport:hover .track,
 .viewport:focus-within .track {
@@ -96,6 +103,7 @@
 .group {
   display: flex;
   align-items: center;
+  min-width: 100vw;
   gap: var(--band-gap);
   padding: 0 var(--band-gap) 0 0;
   margin: 0;
@@ -109,7 +117,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: var(--band-size);
+  flex: 1 0 var(--band-size);
   height: var(--band-size);
   color: var(--fg-muted);
   opacity: 0.55;
@@ -122,8 +130,8 @@
 }
 
 .svg {
-  width: 100%;
-  height: 100%;
+  width: var(--band-size);
+  height: var(--band-size);
   display: block;
   /* Compensación óptica para logos apaisados (AWS) o muy densos */
   scale: var(--icon-scale, 1);
@@ -172,7 +180,7 @@
 }
 
 /* ---- Accesibilidad ------------------------------------------
-   Sin movimiento: la cinta se convierte en una fila deslizable a mano. */
+   Sin movimiento: cada fila se puede deslizar a mano. */
 @media (prefers-reduced-motion: reduce) {
   .track {
     animation: none;
@@ -185,6 +193,10 @@
   }
 
   .viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .group[aria-hidden="true"] {
     display: none;
   }
 
