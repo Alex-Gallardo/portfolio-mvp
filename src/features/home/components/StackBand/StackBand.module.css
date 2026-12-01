@@ -27,7 +27,8 @@
   /* Abajo resta lo que ya aporta el hueco del tooltip: la sección
      no debe crecer solo por reservar sitio para un estado de hover. */
   padding-block: var(--sp-16) max(var(--sp-4), calc(var(--sp-16) - var(--band-tip-space)));
-  background: transparent;
+  /* background: transparent; */
+  background: var(--bg);
 }
 
 .label {

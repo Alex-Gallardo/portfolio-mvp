@@ -11,6 +11,7 @@
   position: relative;
   background: var(--bg);
   padding-block: var(--sp-16);
+  padding-top: 10em;
 }
 
 .inner {
@@ -99,10 +100,11 @@
   flex-direction: column;
   gap: var(--sp-3);
   padding: var(--sp-4);
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
+  /* background: var(--bg-elev); */
+  background: transparent;
+  /* border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sm); */
   transform-style: preserve-3d;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
   transition:
