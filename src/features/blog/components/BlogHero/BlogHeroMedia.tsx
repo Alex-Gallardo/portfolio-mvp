@@ -2,11 +2,25 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useThemeStore } from "@/stores/useThemeStore";
 import styles from "./BlogHero.module.css";
 
 const MOTION_QUERY = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 const DATA_QUERY = "(prefers-reduced-data: reduce)";
-const CLIP = "/blog/hero/blog-hero-v5.mp4";
+const SCENES = {
+  light: {
+    clip: "/blog/hero/blog-hero-v5.mp4",
+    poster: "/blog/hero/blog-hero-poster-v5.webp",
+    posterClass: styles.posterDay,
+  },
+  dark: {
+    clip: "/blog/hero/blog-hero-night.mp4",
+    poster: "/blog/hero/blog-hero-poster-night.webp",
+    posterClass: styles.posterNight,
+  },
+} as const;
+
+const THEMES = ["light", "dark"] as const;
 
 function connection() {
   return (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } })
@@ -25,7 +39,12 @@ function subscribe(listener: () => void) {
   return () => sources.forEach((source) => source?.removeEventListener("change", listener));
 }
 
-function Player({ userPausedRef }: { userPausedRef: RefObject<boolean> }) {
+function playClip(video: HTMLVideoElement, clip: string) {
+  if (!video.hasAttribute("src")) video.src = clip;
+  return video.play();
+}
+
+function Player({ clip, userPausedRef }: { clip: string; userPausedRef: RefObject<boolean> }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [control, setControl] = useState<"play" | "pause" | null>(null);
@@ -42,12 +61,11 @@ function Player({ userPausedRef }: { userPausedRef: RefObject<boolean> }) {
         video.pause();
         return;
       }
-      if (!video.hasAttribute("src")) video.src = CLIP;
       if (userPausedRef.current) {
         setControl("play");
         return;
       }
-      void video.play().catch((error: DOMException) => {
+      void playClip(video, clip).catch((error: DOMException) => {
         if (active && error.name === "NotAllowedError") setControl("play");
       });
     }
@@ -63,14 +81,14 @@ function Player({ userPausedRef }: { userPausedRef: RefObject<boolean> }) {
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, [failed, userPausedRef]);
+  }, [clip, failed, userPausedRef]);
 
   function toggle() {
     const video = ref.current;
     if (!video) return;
     userPausedRef.current = !video.paused;
     if (userPausedRef.current) video.pause();
-    else void video.play().catch(() => setControl("play"));
+    else void playClip(video, clip).catch(() => setControl("play"));
   }
 
   if (failed) return null;
@@ -109,21 +127,33 @@ function Player({ userPausedRef }: { userPausedRef: RefObject<boolean> }) {
 }
 
 export function BlogHeroMedia() {
+  const theme = useThemeStore((state) => (state.theme === "dark" ? "dark" : "light"));
   const allowed = useSyncExternalStore(subscribe, canAnimate, () => false);
-  const [posterReady, setPosterReady] = useState(false);
+  const [readyPosters, setReadyPosters] = useState({ light: false, dark: false });
   const userPausedRef = useRef(false);
   return (
     <div className={styles.scene}>
-      <Image
-        src="/blog/hero/blog-hero-poster-v5.webp"
-        alt=""
-        fill
-        unoptimized
-        loading="eager"
-        fetchPriority="high"
-        onLoad={() => setPosterReady(true)}
-      />
-      {allowed && posterReady && <Player userPausedRef={userPausedRef} />}
+      {THEMES.map((mode) => {
+        const scene = SCENES[mode];
+        const finishPoster = () => setReadyPosters((ready) => ({ ...ready, [mode]: true }));
+        return (
+          <Image
+            key={mode}
+            className={scene.posterClass}
+            src={scene.poster}
+            alt=""
+            fill
+            unoptimized
+            loading="lazy"
+            fetchPriority="high"
+            onLoad={finishPoster}
+            onError={finishPoster}
+          />
+        );
+      })}
+      {allowed && readyPosters[theme] && (
+        <Player key={theme} clip={SCENES[theme].clip} userPausedRef={userPausedRef} />
+      )}
     </div>
   );
 }
