@@ -1,5 +1,9 @@
-/* ===== Píldora glass flotante ===== */
 .nav {
+  --nav-glass-tint: rgb(255 255 255 / 52%);
+  --nav-glass-rim: rgb(255 255 255 / 88%);
+  --nav-glass-edge: rgb(38 42 58 / 24%);
+  --nav-glass-sheen: rgb(255 255 255 / 24%);
+
   position: fixed;
   top: var(--sp-4);
   left: 50%;
@@ -10,17 +14,34 @@
   width: calc(100vw - var(--sp-8));
   max-width: var(--container);
   padding: var(--sp-2) var(--sp-4);
-  /* background: var(--glass-bg); */
-  border: 1px solid var(--glass-border);
+  background-color: var(--bg-elev);
+  border: 1px solid var(--nav-glass-edge);
   border-radius: var(--radius-full);
-  backdrop-filter: blur(var(--glass-blur)) saturate(250%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    inset 0 1px 1px var(--nav-glass-rim),
+    inset 0 -1px 1px var(--nav-glass-edge),
+    var(--shadow-md);
   z-index: 100;
   transition:
     transform var(--dur) var(--ease),
     opacity var(--dur) var(--ease);
   justify-content: space-between;
+}
+
+:global(html[data-theme="dark"]) .nav {
+  --nav-glass-tint: rgb(10 10 15 / 66%);
+  --nav-glass-rim: rgb(255 255 255 / 36%);
+  --nav-glass-edge: rgb(255 255 255 / 18%);
+  --nav-glass-sheen: rgb(255 255 255 / 10%);
+}
+
+@supports ((-webkit-backdrop-filter: blur(3px)) or (backdrop-filter: blur(3px))) {
+  .nav {
+    background-color: var(--nav-glass-tint);
+    background-image: linear-gradient(165deg, var(--nav-glass-sheen), transparent 62%);
+    -webkit-backdrop-filter: blur(3px) saturate(130%);
+    backdrop-filter: blur(3px) saturate(130%);
+  }
 }
 
 /* Estado oculto (scroll hacia abajo) */
@@ -44,17 +65,9 @@
 
 .link {
   position: relative;
-  /* color: var(--fg-muted); */
-  color: var(--font-display);
+  color: var(--fg);
   font-size: var(--fs-sm);
   font-weight: 500;
-  transition: color var(--dur-fast) var(--ease);
-}
-.link:hover {
-  color: var(--fg);
-}
-.link[aria-current="page"] {
-  color: var(--fg);
 }
 .link::after {
   content: "";
