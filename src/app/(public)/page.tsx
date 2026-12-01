@@ -169,7 +169,7 @@ export default async function HomePage() {
               ariaLabel={tResources.title ?? "Recursos"}
               items={resourceItems}
               getKey={(r) => r.slug}
-              renderItem={(r) => <ResourceCard resource={r} />}
+              renderItem={(r) => <ResourceCard resource={r} compact />}
             />
           </section>
         </section>
@@ -184,9 +184,9 @@ export default async function HomePage() {
                 Ver todos →
               </Link>
             </header>
-            <div className={styles.grid}>
+            <div className={styles.compactGrid}>
               {projectItems.map((p) => (
-                <ProjectCard key={p.id} project={p} />
+                <ProjectCard key={p.id} project={p} compact />
               ))}
             </div>
           </section>
@@ -222,7 +222,7 @@ export default async function HomePage() {
               ariaLabel={tPosts.title ?? "Artículos"}
               items={postItems}
               getKey={(p) => p.slug}
-              renderItem={(p) => <PostCard post={p} />}
+              renderItem={(p) => <PostCard post={p} compact />}
             />
           </section>
         </section>

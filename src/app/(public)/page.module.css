@@ -5,12 +5,11 @@
   margin-block: var(--sp-24);
 }
 .fullSection {
-  max-width: full !important;
-  margin: 0 !important;
-  padding: var(--sp-24) var(--sp-8) !important;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  margin-block: var(--sp-24);
+  --home-card-width: 15.5rem;
+  --carousel-slide-width: var(--home-card-width);
+  --carousel-gap: var(--sp-4);
+
+  padding: var(--sp-12) var(--gutter);
   background: var(--bg);
 }
 .fullSection > .section {
@@ -27,6 +26,23 @@
 .h2 {
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
+}
+
+.fullSection .head {
+  margin-bottom: var(--sp-4);
+}
+
+.fullSection .h2 {
+  font-size: var(--fs-xl);
+}
+
+.compactGrid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--home-card-width)), var(--home-card-width))
+  );
+  gap: var(--sp-4);
 }
 .seeAll {
   color: var(--brand-600);

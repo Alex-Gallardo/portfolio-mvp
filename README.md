@@ -30,6 +30,10 @@ npm run build
 npm run test:e2e
 ```
 
+The home layout tests use a disposable PostgreSQL database. Apply the Prisma schema to it,
+load `tests/fixtures/home-content.sql`, and set `PLAYWRIGHT_DATABASE_URL` for the test run.
+Set `PLAYWRIGHT_PORT` if the default test port (`3100`) is already in use.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -37,6 +37,50 @@
   border-color: color-mix(in srgb, var(--brand-500) 35%, var(--border));
 }
 
+.card.compact {
+  padding: var(--sp-2);
+}
+
+.compact .frame {
+  aspect-ratio: 16 / 9;
+}
+
+.compact .featured {
+  top: var(--sp-2);
+  left: var(--sp-2);
+}
+
+.compact .body {
+  padding: var(--sp-2) var(--sp-1) var(--sp-1);
+}
+
+.compact .title {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--sp-2);
+}
+
+.compact .summary,
+.compact .tags {
+  margin-bottom: var(--sp-2);
+}
+
+.compact .tags {
+  gap: var(--sp-1);
+}
+
+.compact .tag {
+  max-width: 100%;
+  padding: var(--sp-1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.compact .cta,
+.compact .ghost {
+  min-height: 44px;
+  padding-inline: var(--sp-3);
+}
+
 /* ---- Portada enmarcada ---- */
 .frame {
   position: relative;

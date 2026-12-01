@@ -80,6 +80,37 @@
     box-shadow var(--dur) var(--ease);
 }
 
+.card.compact {
+  --gutter: var(--sp-2);
+}
+
+.compact .media {
+  aspect-ratio: 16 / 9;
+}
+
+.compact .title {
+  font-size: var(--fs-base);
+}
+
+.compact .body,
+.compact .actions {
+  gap: var(--sp-1);
+}
+
+.compact .summary {
+  line-height: 1.45;
+}
+
+.compact .manifest {
+  flex-direction: row;
+  align-items: center;
+  padding-top: var(--sp-1);
+}
+
+.compact .downloadBtn {
+  padding: var(--sp-2) var(--sp-3);
+}
+
 /* ---- Paleta pixel · modo noche ---- */
 [data-theme="dark"] .card {
   --px-ink: var(--resource-1);
