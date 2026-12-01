@@ -135,7 +135,7 @@ export function ResourceCard({
             fill
             sizes={
               compact
-                ? "(max-width: 360px) 72vw, 15.5rem"
+                ? "(max-width: 360px) 72vw, (max-width: 767px) 15.5rem, 17.5rem"
                 : "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
             }
             className={styles.cover}

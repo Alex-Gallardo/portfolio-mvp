@@ -55,18 +55,19 @@ test("usa títulos XL y tarjetas compactas en las tres secciones de inicio", asy
       [resourceTitle, projectTitle, postTitle][index]!,
     );
     const box = await card.boundingBox();
-    expect(box?.width).toBeGreaterThanOrEqual(240);
-    expect(box?.width).toBeLessThanOrEqual(260);
-    expect(box?.height).toBeLessThan(400);
+    expect(box?.width).toBeCloseTo(280, 0);
+    expect(box?.height).toBeLessThan(440);
   }
 
-  const firstProject = await cards[1]!.boundingBox();
-  const secondProject = await projects
-    .getByRole("heading", { name: "Dashboard de analítica", level: 3 })
-    .locator("../..")
-    .boundingBox();
-  expect(secondProject?.y).toBeCloseTo(firstProject!.y, 0);
-  expect(secondProject?.x).toBeGreaterThan(firstProject!.x);
+  const positions = await projects.getByRole("heading", { level: 3 }).evaluateAll((headings) =>
+    headings.map((heading) => {
+      const { x, y } = heading.parentElement!.parentElement!.getBoundingClientRect();
+      return { x, y };
+    }),
+  );
+  expect(positions).toHaveLength(2);
+  expect(positions[1]!.y).toBeCloseTo(positions[0]!.y, 0);
+  expect(positions[1]!.x).toBeGreaterThan(positions[0]!.x);
 
   const readingTime = await cards[2]!.getByText(/^\d+ min$/).boundingBox();
   const firstTag = await cards[2]!.getByText("desarrollo web", { exact: true }).boundingBox();
@@ -77,6 +78,40 @@ test("usa títulos XL y tarjetas compactas en las tres secciones de inicio", asy
     "/proyectos/tienda-de-prueba",
   );
   await expect(cards[2]!.locator("..")).toHaveAttribute("href", "/blog/articulo-de-prueba-1");
+});
+
+test("mantiene la proporción vertical del blog con fotos horizontales y verticales", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const cards = section(page, blogTitle).locator("article");
+  await expect(cards).toHaveCount(5);
+
+  for (const card of await cards.all()) {
+    const box = await card.boundingBox();
+    expect(box?.width).toBeCloseTo(280, 0);
+    expect(box?.height).toBeCloseTo(350, 0);
+  }
+
+  for (const [index, orientation] of ["landscape", "portrait"].entries()) {
+    const cover = cards.nth(index).locator("img");
+    await cover.scrollIntoViewIfNeeded();
+    await expect(cover).toHaveCSS("object-fit", "cover");
+    const size = await cover.evaluate(async (image) => {
+      const cover = image as HTMLImageElement;
+      await cover.decode();
+      return cover.naturalWidth - cover.naturalHeight;
+    });
+    if (orientation === "portrait") expect(size).toBeLessThan(0);
+    else expect(size).toBeGreaterThan(0);
+  }
+
+  await page.setViewportSize({ width: 320, height: 780 });
+  await expect.poll(async () => (await cards.first().boundingBox())?.width).toBeLessThan(248);
+  const firstCard = await cards.first().boundingBox();
+  expect(firstCard?.height).toBeGreaterThanOrEqual(firstCard!.width * 1.25 - 1);
 });
 
 test("conserva los controles de carrusel y el modal de descarga", async ({ page }) => {

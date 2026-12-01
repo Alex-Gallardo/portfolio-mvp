@@ -60,6 +60,10 @@
   gap: var(--sp-6);
 }
 @media (min-width: 768px) {
+  .fullSection {
+    --home-card-width: 17.5rem;
+  }
+
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
